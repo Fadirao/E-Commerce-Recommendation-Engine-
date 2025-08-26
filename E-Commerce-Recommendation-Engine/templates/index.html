@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-Commerce Recommender</title>
+    <style>
+      body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 40px; }
+      h1 { margin-bottom: 8px; }
+      .wrap { max-width: 960px; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      input[type=text], input[type=number] { padding: 8px; width: 200px; }
+      button { padding: 8px 12px; cursor: pointer; }
+      table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>E-Commerce Recommendation Engine</h1>
+      <p>Enter a <b>user_id</b> and fetch top-N product recommendations (matrix factorization + fallback).</p>
+      <div class="card">
+        <form method="GET" action="/recommend">
+          <label>User ID:</label>
+          <input type="number" name="user_id" required />
+          <label>Top-N:</label>
+          <input type="number" name="k" value="10" />
+          <button type="submit">Recommend</button>
+        </form>
+      </div>
+      {% if user_id %}
+      <div class="card">
+        <h3>Recommendations for User {{ user_id }}</h3>
+        <table>
+          <thead><tr><th>Rank</th><th>Item ID</th><th>Title</th><th>Pred Score</th></tr></thead>
+          <tbody>
+            {% for r in recs %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ r.item_id }}</td>
+              <td>{{ r.title }}</td>
+              <td>{{ "%.4f" | format(r.score) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
